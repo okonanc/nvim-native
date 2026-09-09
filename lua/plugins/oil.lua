@@ -1,6 +1,8 @@
 vim.pack.add({
 	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = "https://github.com/refractalize/oil-git-status.nvim" },
 })
+
 local detail = false
 function _G.get_oil_winbar()
 	local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
@@ -12,13 +14,16 @@ function _G.get_oil_winbar()
 		return vim.api.nvim_buf_get_name(0)
 	end
 end
+
+local oil_git_status = require("oil-git-status")
+
 require("oil").setup({
 	columns = {
 		"icon",
 		-- "permissions",
 	},
 	win_options = {
-		signcolumn = "yes",
+		signcolumn = "yes:2",
 		spell = false,
 		-- winbar = "%!v:lua.get_oil_winbar()",
 	},
