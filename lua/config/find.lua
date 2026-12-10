@@ -29,4 +29,4 @@ function _G.native_find(text, _)
 end
 vim.opt.findfunc = "v:lua.native_find"
 
-vim.keymap.set("n", "<leader>f", ":find ", { silent = false })
+vim.keymap.set("n", "<leader>vf", ":find ", { silent = false })

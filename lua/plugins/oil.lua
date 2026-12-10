@@ -31,6 +31,7 @@ require("oil").setup({
 		["cd"] = { "actions.cd" },
 		["<C-r>"] = { "actions.refresh" },
 		["gt"] = { "actions.toggle_trash", mode = "n" },
+		["g."] = { "actions.toggle_hidden" },
 		["gd"] = {
 			desc = "Toggle file detail view",
 			callback = function()
