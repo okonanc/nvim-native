@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "LuaSnip": {
-      "rev": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
-      "src": "https://github.com/L3MON0D3/LuaSnip"
-    },
     "blink-ripgrep.nvim": {
       "rev": "bef8b671cb313b23e2190cc64e193f530604eda7",
       "src": "https://github.com/mikavilpas/blink-ripgrep.nvim"
@@ -71,6 +67,10 @@
     "oil.nvim": {
       "rev": "b73018b75affd13fa38e2fc94ef753b465f770d7",
       "src": "https://github.com/stevearc/oil.nvim"
+    },
+    "render-markdown.nvim": {
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
+      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "tabout.nvim": {
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",

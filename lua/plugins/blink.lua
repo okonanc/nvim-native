@@ -2,7 +2,6 @@ vim.pack.add({
 	"https://github.com/saghen/blink.lib",
 	"https://github.com/saghen/blink.cmp",
 	"https://github.com/mikavilpas/blink-ripgrep.nvim",
-	"https://github.com/L3MON0D3/LuaSnip",
 })
 vim.api.nvim_create_autocmd("PackChanged", {
 	desc = "Build blink.cmp after install/update",
