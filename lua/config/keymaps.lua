@@ -60,5 +60,7 @@ vim.keymap.set({"n", "v", "x"}, "<leader>d", '"+d<CR>')
 
 vim.keymap.set("n", "<leader><space>", "<CMD>e #<CR>", { desc = "Alternate buffer" })
 
+vim.keymap.set("n", "<leader>lw", ":set wrap!<CR>", { desc = "Toggle line wrap" })
+
 vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<CTRL-l>", "<nop>")
