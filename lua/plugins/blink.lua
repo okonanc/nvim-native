@@ -17,9 +17,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
 	end,
 })
 
-require("luasnip.loaders.from_vscode").lazy_load()
+-- require("luasnip.loaders.from_vscode").lazy_load()
 require("blink.cmp").setup({
-	snippets = { preset = "luasnip" },
 	keymap = {
 		preset = "default",
 		["<Tab>"] = { "accept", "fallback" },
