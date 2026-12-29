@@ -2,50 +2,69 @@
 
 function M.setup()
   require('base16-colorscheme').setup({
-    base00 = '#f9faf8',
-    base01 = '#edeeec',
-    base02 = '#e7e8e7',
-    base03 = '#707976',
-    base04 = '#404946',
-    base05 = '#191c1b',
-    base06 = '#191c1b',
-    base07 = '#191c1b',
+    base00 = '#fbf8ff',
+    base01 = '#efedf4',
+    base02 = '#e9e7ef',
+    base03 = '#767680',
+    base04 = '#45464f',
+    base05 = '#1b1b21',
+    base06 = '#1b1b21',
+    base07 = '#1b1b21',
     base08 = '#ba1a1a',
-    base09 = '#3e395d',
-    base0A = '#4f625e',
-    base0B = '#0b453d',
-    base0C = '#c8c1ee',
-    base0D = '#9cd1c5',
-    base0E = '#b6cbc5',
-    base0F = '#d2e7e1',
+    base09 = '#76546e',
+    base0A = '#5a5d72',
+    base0B = '#505b92',
+    base0C = '#e5bad8',
+    base0D = '#b9c3ff',
+    base0E = '#c3c5dd',
+    base0F = '#dfe1f9',
   })
 
   local hi = function(group, opts)
     vim.api.nvim_set_hl(0, group, opts)
   end
 
-  hi('TelescopeNormal',         { fg = '#191c1b',          bg = '#f9faf8' })
-  hi('TelescopeBorder',         { fg = '#707976',             bg = '#f9faf8' })
-  hi('TelescopePromptNormal',   { fg = '#191c1b',          bg = '#f9faf8' })
-  hi('TelescopePromptBorder',   { fg = '#707976',             bg = '#f9faf8' })
-  hi('TelescopePromptPrefix',   { fg = '#0b453d',             bg = '#f9faf8' })
-  hi('TelescopePromptCounter',  { fg = '#404946',  bg = '#f9faf8' })
-  hi('TelescopePromptTitle',    { fg = '#f9faf8',             bg = '#0b453d' })
-  hi('TelescopePreviewTitle',   { fg = '#f9faf8',             bg = '#4f625e' })
-  hi('TelescopeResultsTitle',   { fg = '#f9faf8',             bg = '#3e395d' })
-  hi('TelescopeSelection',      { fg = '#191c1b',          bg = '#e7e8e7' })
-  hi('TelescopeSelectionCaret', { fg = '#0b453d',             bg = '#e7e8e7' })
-  hi('TelescopeMatching',       { fg = '#0b453d',             bold = true })
+  -- telescope.nvim
+  hi('TelescopeNormal',         { fg = '#1b1b21',          bg = '#fbf8ff' })
+  hi('TelescopeBorder',         { fg = '#767680',             bg = '#fbf8ff' })
+  hi('TelescopePromptNormal',   { fg = '#1b1b21',          bg = '#fbf8ff' })
+  hi('TelescopePromptBorder',   { fg = '#767680',             bg = '#fbf8ff' })
+  hi('TelescopePromptPrefix',   { fg = '#505b92',             bg = '#fbf8ff' })
+  hi('TelescopePromptCounter',  { fg = '#45464f',  bg = '#fbf8ff' })
+  hi('TelescopePromptTitle',    { fg = '#fbf8ff',             bg = '#505b92' })
+  hi('TelescopePreviewTitle',   { fg = '#fbf8ff',             bg = '#5a5d72' })
+  hi('TelescopeResultsTitle',   { fg = '#fbf8ff',             bg = '#76546e' })
+  hi('TelescopeSelection',      { fg = '#1b1b21',          bg = '#e9e7ef' })
+  hi('TelescopeSelectionCaret', { fg = '#505b92',             bg = '#e9e7ef' })
+  hi('TelescopeMatching',       { fg = '#505b92',             bold = true })
+
+  -- mini.pick
+  hi('MiniPickNormal',         { fg = '#1b1b21',          bg = '#fbf8ff' })
+  hi('MiniPickBorder',         { fg = '#767680',             bg = '#fbf8ff' })
+  hi('MiniPickPrompt',   { fg = '#1b1b21',          bg = '#fbf8ff' })
+  hi('MiniPickPromptPrefix',   { fg = '#505b92',             bg = '#fbf8ff' })
+  hi('MiniPickBorderText',    { fg = '#fbf8ff',             bg = '#505b92' })
+  hi('MiniPickMatchCurrent',      { fg = '#1b1b21',          bg = '#e9e7ef' })
+  hi('MiniPickPromptCaret', { fg = '#505b92',             bg = '#e9e7ef' })
+  hi('MiniPickMatchRanges',       { fg = '#505b92',             bold = true })
 end
 
- -- Register a signal handler for SIGUSR1 (matugen updates)
- local signal = vim.uv.new_signal()
- signal:start(
-   'sigusr1',
-   vim.schedule_wrap(function()
-     package.loaded['matugen'] = nil
-     require('matugen').setup()
-   end)
- )
+-- Register a signal handler for SIGUSR1 (matugen updates).
+-- The handler re-requires this module, which re-runs the code below, so the
+-- previous handle is stopped first; otherwise handlers double on every signal.
+if _G.__matugen_signal then
+  _G.__matugen_signal:stop()
+  _G.__matugen_signal:close()
+end
 
- return M
+local signal = vim.uv.new_signal()
+_G.__matugen_signal = signal
+signal:start(
+  'sigusr1',
+  vim.schedule_wrap(function()
+    package.loaded['matugen'] = nil
+    require('matugen').setup()
+  end)
+)
+
+return M
